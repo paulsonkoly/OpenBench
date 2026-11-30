@@ -20,6 +20,7 @@
 
 from django.urls import path, re_path
 
+from OpenBench import metrics
 from OpenBench import views
 
 urlpatterns = [
@@ -83,6 +84,9 @@ urlpatterns = [
     path(r'clientSubmitNPSStats/', views.client_submit_nps_stats),
     path(r'clientHeartbeat/', views.client_heartbeat),
     path(r'clientSubmitPGN/', views.client_submit_pgn),
+
+    # Prometheus scrape endpoint for the Server itself
+    path(r'metrics/', metrics.metrics),
 
     # Nice endpoints, which can be hit from the website or with credentials cleanly
     path(r'api/config/', views.api_configs),
